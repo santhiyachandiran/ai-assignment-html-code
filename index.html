@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Traffic Signal Controller</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🚦 Smart Traffic Signal Controller</h1>
+            <p>AI-Powered Traffic Optimization System</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Traffic Input Panel -->
+            <div class="input-panel">
+                <h2>Traffic Input</h2>
+                <div class="directions-grid">
+                    <div class="direction-card" data-direction="North">
+                        <h3>🔼 North</h3>
+                        <div class="vehicle-inputs">
+                            <div class="input-group">
+                                <label>🏍️ Two-wheeler</label>
+                                <input type="number" id="north-two" min="0" value="0">
+                            </div>
+                            <div class="input-group">
+                                <label>🚗 Four-wheeler</label>
+                                <input type="number" id="north-four" min="0" value="0">
+                            </div>
+                            <div class="input-group">
+                                <label>🚛 Truck</label>
+                                <input type="number" id="north-truck" min="0" value="0">
+                            </div>
+                            <div class="input-group">
+                                <label>🚑 Emergency</label>
+                                <input type="number" id="north-emergency" min="0" value="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="direction-card" data-direction="South">
+                        <h3>🔽 South</h3>
+                        <div class="vehicle-inputs">
+                            <div class="input-group">
+                                <label>🏍️ Two-wheeler</label>
+                                <input type="number" id="south-two" min="0" value="0">
+                            </div>
+                            <div class="input-group">
+                                <label>🚗 Four-wheeler</label>
+                                <input type="number" id="south-four" min="0" value="0">
+                            </div>
+                            <div class="input-group">
+                                <label>🚛 Truck</label>
+                                <input type="number" id="south-truck" min="0" value="0">
+                            </div>
+                            <div class="input-group">
+                                <label>🚑 Emergency</label>
+                                <input type="number" id="south-emergency" min="0" value="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="direction-card" data-direction="East">
+                        <h3>▶️ East</h3>
+                        <div class="vehicle-inputs">
+                            <div class="input-group">
+                                <label>🏍️ Two-wheeler</label>
+                                <input type="number" id="east-two" min="0" value="0">
+                            </div>
+                            <div class="input-group">
+                                <label>🚗 Four-wheeler</label>
+                                <input type="number" id="east-four" min="0" value="0">
+                            </div>
+                            <div class="input-group">
+                                <label>🚛 Truck</label>
+                                <input type="number" id="east-truck" min="0" value="0">
+                            </div>
+                            <div class="input-group">
+                                <label>🚑 Emergency</label>
+                                <input type="number" id="east-emergency" min="0" value="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="direction-card" data-direction="West">
+                        <h3>◀️ West</h3>
+                        <div class="vehicle-inputs">
+                            <div class="input-group">
+                                <label>🏍️ Two-wheeler</label>
+                                <input type="number" id="west-two" min="0" value="0">
+                            </div>
+                            <div class="input-group">
+                                <label>🚗 Four-wheeler</label>
+                                <input type="number" id="west-four" min="0" value="0">
+                            </div>
+                            <div class="input-group">
+                                <label>🚛 Truck</label>
+                                <input type="number" id="west-truck" min="0" value="0">
+                            </div>
+                            <div class="input-group">
+                                <label>🚑 Emergency</label>
+                                <input type="number" id="west-emergency" min="0" value="0">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="optimize-btn" onclick="optimizeTraffic()">
+                    🚀 Optimize Traffic Flow
+                </button>
+            </div>
+
+            <!-- Traffic Visualization -->
+            <div class="visualization-panel">
+                <h2>Traffic Intersection</h2>
+                <div class="intersection-container">
+                    <div class="intersection">
+                        <!-- Traffic Lights -->
+                        <div class="traffic-light north-light">
+                            <div class="light red active"></div>
+                            <div class="light yellow"></div>
+                            <div class="light green"></div>
+                        </div>
+                        <div class="traffic-light south-light">
+                            <div class="light red active"></div>
+                            <div class="light yellow"></div>
+                            <div class="light green"></div>
+                        </div>
+                        <div class="traffic-light east-light">
+                            <div class="light red active"></div>
+                            <div class="light yellow"></div>
+                            <div class="light green"></div>
+                        </div>
+                        <div class="traffic-light west-light">
+                            <div class="light red active"></div>
+                            <div class="light yellow"></div>
+                            <div class="light green"></div>
+                        </div>
+
+                        <!-- Roads -->
+                        <div class="road north-road"></div>
+                        <div class="road south-road"></div>
+                        <div class="road east-road"></div>
+                        <div class="road west-road"></div>
+
+                        <!-- Center Junction -->
+                        <div class="junction"></div>
+
+                        <!-- Vehicle Lanes -->
+                        <div class="vehicle-lane north-lane"></div>
+                        <div class="vehicle-lane south-lane"></div>
+                        <div class="vehicle-lane east-lane"></div>
+                        <div class="vehicle-lane west-lane"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Panel -->
+        <div class="results-panel" id="results-panel" style="display: none;">
+            <h2>Optimization Results</h2>
+            <div class="results-grid">
+                <div class="result-card">
+                    <h3>🎯 First Green Signal</h3>
+                    <div class="result-value" id="first-green">-</div>
+                </div>
+                <div class="result-card">
+                    <h3>⏱️ Total Time</h3>
+                    <div class="result-value" id="total-time">-</div>
+                </div>
+                <div class="result-card">
+                    <h3>🛣️ Optimal Path</h3>
+                    <div class="result-value" id="optimal-path">-</div>
+                </div>
+            </div>
+            
+            <div class="timeline-container">
+                <h3>📋 Traffic Clearance Timeline</h3>
+                <div class="timeline" id="timeline"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
